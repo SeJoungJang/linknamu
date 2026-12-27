@@ -21,7 +21,7 @@ export default function DarkModeToggle() {
       type="button"
       onClick={toggle}
       aria-label="다크모드 전환"
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-lg transition-colors hover:opacity-80"
+      className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--glass-border)] bg-[var(--glass-bg)] text-lg backdrop-blur-xl transition-colors hover:bg-[var(--glass-hover)]"
     >
       {isDark ? "🌙" : "☀️"}
     </button>

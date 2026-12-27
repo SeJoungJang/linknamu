@@ -3,33 +3,47 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f4f4f5;
+  --background-from: #fff8f0;
+  --background-to: #ffe2c7;
   --surface: #ffffff;
-  --foreground: #18181b;
-  --muted: #71717a;
-  --border: #e4e4e7;
+  --foreground: #2b211c;
+  --muted: #8a7a6d;
+  --border: #ecdfd2;
+  --glass-bg: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-hover: rgba(255, 255, 255, 0.68);
 }
 
 .dark {
-  --background: #09090b;
-  --surface: #18181b;
-  --foreground: #f4f4f5;
-  --muted: #a1a1aa;
-  --border: #27272a;
+  --background-from: #241b16;
+  --background-to: #140f0c;
+  --surface: #2a211c;
+  --foreground: #f5ece4;
+  --muted: #b9a999;
+  --border: #3a2e27;
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-hover: rgba(255, 255, 255, 0.1);
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-background: var(--background-from);
   --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, "Malgun Gothic", sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  min-height: 100%;
+  background: linear-gradient(160deg, var(--background-from), var(--background-to));
+}
+
 body {
-  background: var(--background);
+  min-height: 100%;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }
